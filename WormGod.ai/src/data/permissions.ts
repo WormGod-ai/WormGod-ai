@@ -1,0 +1,66 @@
+import { RoleInfo } from '../types';
+
+export const roleInfo: RoleInfo[] = [
+  { id: 'super_admin', level: 7, name: 'Super Admin', color: '#7C3AED', description: 'Accès absolu et illimité à l\'ensemble de la plateforme.' },
+  { id: 'admin', level: 6, name: 'Admin', color: '#F97316', description: 'Droits étendus sur la gestion des utilisateurs et organisations.' },
+  { id: 'enterprise_owner', level: 5, name: 'Enterprise Owner', color: '#F59E0B', description: 'Propriétaire d\'organisation Enterprise.' },
+  { id: 'team_owner', level: 4, name: 'Team Owner', color: '#10B981', description: 'Propriétaire d\'équipe avec gestion complète.' },
+  { id: 'team_manager', level: 3, name: 'Team Manager', color: '#06B6D4', description: 'Gestionnaire d\'équipe avec droits de coordination.' },
+  { id: 'developer', level: 2, name: 'Developer', color: '#3B82F6', description: 'Développeur standard avec accès à l\'éditeur IA.' },
+  { id: 'viewer', level: 1, name: 'Viewer', color: '#94A3B8', description: 'Accès lecture seule aux projets partagés.' },
+];
+
+export const permissions = {
+  projects: [
+    { action: 'Créer un projet personnel', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Créer un projet d\'équipe', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: false, viewer: false } },
+    { action: 'Modifier le code (éditeur)', roles: { super_admin: true, admin: false, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Utiliser le chat IA', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Prévisualiser un projet', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: true } },
+    { action: 'Déployer un projet', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Archiver un projet', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+    { action: 'Supprimer un projet', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+    { action: 'Dupliquer un projet', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Exporter le code source', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Partager un projet (inviter)', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Voir l\'historique IA', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Gérer variables d\'environnement', roles: { super_admin: true, admin: false, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+    { action: 'Connecter une intégration', roles: { super_admin: true, admin: false, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+  ],
+  teams: [
+    { action: 'Créer une équipe', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: false, team_manager: false, developer: true, viewer: false } },
+    { action: 'Inviter Developer', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: false, viewer: false } },
+    { action: 'Inviter Team Manager', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+    { action: 'Inviter Team Owner', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Retirer un membre', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+    { action: 'Modifier le rôle d\'un membre', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+    { action: 'Voir les membres de l\'équipe', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Modifier paramètres équipe', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+    { action: 'Personnaliser matrice permissions', roles: { super_admin: true, admin: false, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+    { action: 'Dissoudre une équipe', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+    { action: 'Transférer propriété équipe', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: false, developer: false, viewer: false } },
+  ],
+  organization: [
+    { action: 'Accéder espace Enterprise', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Gérer la facturation', roles: { super_admin: true, admin: false, enterprise_owner: true, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Configurer le SSO', roles: { super_admin: true, admin: false, enterprise_owner: true, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Consulter audit log', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Créer équipes Enterprise', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: false, team_manager: false, developer: false, viewer: false } },
+  ],
+  administration: [
+    { action: 'Accéder panel /admin', roles: { super_admin: true, admin: true, enterprise_owner: false, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Gérer tous les utilisateurs', roles: { super_admin: true, admin: true, enterprise_owner: false, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Modifier plans tarifaires', roles: { super_admin: true, admin: false, enterprise_owner: false, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Configurer paramètres système', roles: { super_admin: true, admin: false, enterprise_owner: false, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Activer mode maintenance', roles: { super_admin: true, admin: false, enterprise_owner: false, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Consulter logs système', roles: { super_admin: true, admin: true, enterprise_owner: false, team_owner: false, team_manager: false, developer: false, viewer: false } },
+    { action: 'Suspendre un compte', roles: { super_admin: true, admin: true, enterprise_owner: false, team_owner: false, team_manager: false, developer: false, viewer: false } },
+  ],
+  account: [
+    { action: 'Modifier son profil', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: true } },
+    { action: 'Activer le 2FA', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: true } },
+    { action: 'Générer des clés API', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Consulter ses statistiques', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: false } },
+    { action: 'Supprimer son compte', roles: { super_admin: true, admin: true, enterprise_owner: true, team_owner: true, team_manager: true, developer: true, viewer: true } },
+  ],
+};
