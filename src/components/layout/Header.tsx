@@ -1,6 +1,6 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Bell, HelpCircle, Search, Menu } from 'lucide-react';
+import { Bell, HelpCircle, Search, Menu, LogOut, User, Settings } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
 import { useAuth } from '../../context/AuthContext';
 
@@ -10,8 +10,10 @@ interface HeaderProps {
 
 export function Header({ onMenuToggle }: HeaderProps) {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const searchRef = useRef<HTMLInputElement>(null);
+  const [showUserMenu, setShowUserMenu] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const isMac = navigator.platform.toLowerCase().includes('mac');
 
@@ -22,9 +24,23 @@ export function Header({ onMenuToggle }: HeaderProps) {
         searchRef.current?.focus();
       }
     }
+    function handleClickOutside(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setShowUserMenu(false);
+      }
+    }
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, [isMac]);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
 
   return (
     <header className="h-14 bg-slate-950 border-b border-slate-800 flex items-center px-4 gap-4 flex-shrink-0">
@@ -79,9 +95,39 @@ export function Header({ onMenuToggle }: HeaderProps) {
         </button>
 
         {user && (
-          <button onClick={() => navigate('/settings')} className="flex-shrink-0">
-            <Avatar name={user.name} size="sm" className="w-8 h-8" />
-          </button>
+          <div className="relative flex-shrink-0" ref={menuRef}>
+            <button onClick={() => setShowUserMenu(!showUserMenu)} className="flex-shrink-0">
+              <Avatar name={user.name} size="sm" className="w-8 h-8" />
+            </button>
+            {showUserMenu && (
+              <div className="absolute right-0 top-full mt-2 w-52 bg-slate-800 border border-slate-700 rounded-xl shadow-xl py-1 z-50">
+                <div className="px-3 py-2 border-b border-slate-700">
+                  <p className="text-sm font-medium text-slate-200 truncate">{user.name}</p>
+                  <p className="text-xs text-slate-500 truncate">{user.email}</p>
+                </div>
+                <button
+                  onClick={() => { setShowUserMenu(false); navigate('/settings'); }}
+                  className="w-full flex items-center gap-2 px-3 py-2 text-sm text-slate-300 hover:bg-slate-700 transition-colors"
+                >
+                  <User className="h-4 w-4" /> Profil
+                </button>
+                <button
+                  onClick={() => { setShowUserMenu(false); navigate('/settings'); }}
+                  className="w-full flex items-center gap-2 px-3 py-2 text-sm text-slate-300 hover:bg-slate-700 transition-colors"
+                >
+                  <Settings className="h-4 w-4" /> Paramètres
+                </button>
+                <div className="border-t border-slate-700 mt-1 pt-1">
+                  <button
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 transition-colors"
+                  >
+                    <LogOut className="h-4 w-4" /> Se déconnecter
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </header>

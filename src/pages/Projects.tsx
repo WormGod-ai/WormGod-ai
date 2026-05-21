@@ -68,8 +68,12 @@ export default function Projects() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showContextMenu, setShowContextMenu] = useState<string | null>(null);
   const [newProject, setNewProject] = useState({ name: '', description: '', framework: 'Next.js', template: 'blank' });
+  const [projects, setProjects] = useState<MockProject[]>(() => {
+    const stored = localStorage.getItem('wormgod_projects');
+    return stored ? JSON.parse(stored) : mockProjects;
+  });
 
-  const filteredProjects = mockProjects
+  const filteredProjects = projects
     .filter((p) => {
       if (filter === 'archives') return p.status === 'archived';
       if (filter === 'personnels') return p.visibility === 'private';
@@ -83,6 +87,29 @@ export default function Projects() {
     });
 
   const handleCreateProject = () => {
+    const gradients = [
+      'from-violet-900/40 to-slate-900', 'from-emerald-900/40 to-slate-900',
+      'from-blue-900/40 to-slate-900', 'from-amber-900/40 to-slate-900',
+      'from-cyan-900/40 to-slate-900', 'from-rose-900/40 to-slate-900',
+      'from-indigo-900/40 to-slate-900', 'from-orange-900/40 to-slate-900',
+    ];
+    const colors = ['violet', 'emerald', 'blue', 'amber', 'cyan', 'rose', 'indigo', 'orange'];
+    const idx = projects.length % gradients.length;
+    const project: MockProject = {
+      id: 'p-' + Date.now(),
+      name: newProject.name,
+      description: newProject.description || 'Nouveau projet',
+      framework: newProject.framework,
+      status: 'active',
+      visibility: 'private',
+      updatedAt: "À l'instant",
+      collaborators: 1,
+      gradient: gradients[idx],
+      color: colors[idx],
+    };
+    const updated = [project, ...projects];
+    setProjects(updated);
+    localStorage.setItem('wormgod_projects', JSON.stringify(updated));
     setShowCreateModal(false);
     setNewProject({ name: '', description: '', framework: 'Next.js', template: 'blank' });
   };
